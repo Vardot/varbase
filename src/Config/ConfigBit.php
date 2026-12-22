@@ -160,7 +160,7 @@ class ConfigBit implements EventSubscriberInterface, ContainerInjectionInterface
    * @return array
    *   The event names to listen for, and the methods that should be executed.
    */
-  public static function getSubscribedEvents() {
+  public static function getSubscribedEvents(): array {
     $events[ConfigEvents::SAVE][] = ['configSave', -9000];
     return $events;
   }
