@@ -11,5 +11,5 @@
 - [ ] Full testing and approval
 - [ ] Credit contributors
 - [ ] Review with the product owner
-- [ ] Update Release Notes and Update Helper on new feature change/addition
+- [ ] Update Release Notes on new feature change/addition
 - [ ] Release

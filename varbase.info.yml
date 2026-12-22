@@ -1,13 +1,13 @@
 name: Varbase
 type: profile
 description: Varbase is an enhanced Drupal distribution with a lot of necessities.
-core_version_requirement: ^11.4 || ^12
+core_version_requirement: ^12
 project: varbase
 distribution:
   name: Varbase
   install:
     theme: vartheme_claro
-version: 9.2.3
+version: 9.3.x-dev
 install:
   - system
   - user

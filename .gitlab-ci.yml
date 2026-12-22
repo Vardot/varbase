@@ -59,8 +59,8 @@ phpcs:
   allow_failure: false
 
 # = validate = PHPStan static analysis (phpstan-drupal, config phpstan.neon).
-# Builds a real Drupal root (drupal/recommended-project) + recipe_installer_kit
-# so phpstan-drupal can resolve the profile's install-hook symbols.
+# Builds a real Drupal root (drupal/recommended-project) so phpstan-drupal can
+# resolve the profile's install-hook symbols.
 phpstan:
   stage: validate
   image: php:8.5-cli
@@ -68,11 +68,11 @@ phpstan:
     - apt-get update -y > /dev/null && apt-get install -y -qq git unzip > /dev/null
     - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
     # Platform extensions (gd, ...) are not needed for static analysis -> ignore them.
-    - composer create-project drupal/recommended-project:~11.3.0 /drupal --no-interaction --no-install
+    - composer create-project drupal/recommended-project:~12.0.0 /drupal --no-interaction --no-install
     - cd /drupal
     - composer config --no-plugins allow-plugins true
     - composer config minimum-stability dev
-    - composer require --no-interaction --no-progress --ignore-platform-reqs mglaman/phpstan-drupal phpstan/extension-installer drupal/recipe_installer_kit vardot/entity-definition-update-manager vardot/module-installer-factory
+    - composer require --no-interaction --no-progress --ignore-platform-reqs mglaman/phpstan-drupal phpstan/extension-installer vardot/entity-definition-update-manager vardot/module-installer-factory
     - composer install --no-interaction --no-progress --ignore-platform-reqs
     - mkdir -p web/profiles/custom && cp -r "$CI_PROJECT_DIR" web/profiles/custom/varbase
   script:
