@@ -11,8 +11,8 @@
 # Test these jobs locally with gitlab-ci-local before pushing:
 #   gitlab-ci-local --file .gitlab-ci-local.yml
 #
-# Note: the profile release branch pins `drupal/varbase_starter` to `~1.0`
-# (stable), so a full `composer install` is intentionally not run here. PHPCS
+# Note: the profile requires `drupal/varbase_starter` `2.0.x-dev`
+# (the Drupal 12 line), so a full `composer install` is intentionally not run here. PHPCS
 # (.phpcs.xml) and PHPStan (phpstan.neon, phpstan-drupal) install their own
 # tooling in-job and analyze only the profile's own PHP. eslint / stylelint
 # mirror Varbase Project; the profile ships no `package.json` / JS / CSS yet, so
@@ -24,8 +24,8 @@ stages:
   - validate
 
 variables:
-  # Drupal 11.4.0 released 2026-07-01; pinned templates ref $CORE_STABLE is still 11.3.
-  DRUPAL_CORE: "11.4.0"
+  # Drupal 12 only: the gitlab_templates $CORE_STABLE is still Drupal 11.
+  DRUPAL_CORE: "12.0.1"
   IGNORE_PROJECT_DRUPAL_CORE_VERSION: "1"
   COMPOSER_ALLOW_SUPERUSER: "1"
   COMPOSER_MEMORY_LIMIT: "-1"
@@ -77,7 +77,11 @@ phpstan:
     - cd /drupal
     - composer config --no-plugins allow-plugins true
     - composer config minimum-stability dev
-    - composer require --no-interaction --no-progress --ignore-platform-reqs mglaman/phpstan-drupal phpstan/extension-installer drupal/recipe_installer_kit
+    # CI only, temporary: Recipe Installer Kit 1.0.4 requires Drush ^13, which
+    # does not install on Drupal 12; resolve it from upstream MR !26 (#3574343)
+    # until that is merged and released.
+    - composer config repositories.recipe-installer-kit-mr26 vcs https://git.drupalcode.org/issue/recipe_installer_kit-3574343.git
+    - composer require --no-interaction --no-progress --ignore-platform-reqs --with-all-dependencies mglaman/phpstan-drupal phpstan/extension-installer "drupal/recipe_installer_kit:dev-3574343-allow-drush-15-for#45cdcf07b1b6bdd2aeebc19ec7e17b48498dbc70 as 1.0.4"
     - composer install --no-interaction --no-progress --ignore-platform-reqs
     - mkdir -p web/profiles/custom && cp -r "$CI_PROJECT_DIR" web/profiles/custom/varbase
   script:

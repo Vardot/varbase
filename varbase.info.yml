@@ -1,0 +1,31 @@
+name: Varbase
+type: profile
+description: Varbase is an enhanced Drupal distribution with a lot of necessities.
+core_version_requirement: ^12
+project: varbase
+distribution:
+  name: Varbase
+  install:
+    theme: varbase_installer_theme
+    # No leading slash: install_goto() prepends the base path, so '/' yields '//'.
+    finish_url: ''
+version: 11.1.x-dev
+forms:
+  - '\Drupal\varbase\Installer\Form\SiteTemplateForm'
+  - '\Drupal\RecipeKit\Installer\Form\RecipesForm'
+  - '\Drupal\RecipeKit\Installer\Form\SiteNameForm'
+# No `recipes:` key: Drupal 11.5 applies a profile's `recipes:` itself and
+# expects a flat list, while Recipe Installer Kit reads `required` and
+# `default` from it. The site template is applied by varbase_apply_recipes(),
+# which falls back to Varbase Starter.
+# @see varbase_apply_recipes()
+# Explicitly provide an empty list of themes: this prevents the installer from
+# injecting Stark into it, and lets each site template install and set its own
+# front-end and admin themes.
+# @see install_profile_info()
+themes: []
+hide_messages:
+  - ['One translation file imported. %number translations were added, %update translations were updated and %delete translations were removed.', '@count translation files imported. %number translations were added, %update translations were updated and %delete translations were removed.']
+  - 'The configuration was successfully updated. There are %number configuration objects updated.'
+  - 'Check <a href=":translate_status">available translations</a> for your language(s).'
+  - 'Honeypot installed successfully. Please <a href=":url">configure Honeypot</a> to protect your forms from spam bots.'

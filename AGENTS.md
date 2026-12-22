@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working on the Varbase distribution profile (11.0.x line).
+Guidance for AI coding agents working on the Varbase distribution profile (11.1.x line, Drupal 12 only).
 
 ## Before you start
 

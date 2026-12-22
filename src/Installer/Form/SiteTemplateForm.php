@@ -36,10 +36,16 @@ final class SiteTemplateForm extends RecipeSelectionFormBase {
    * {@inheritdoc}
    */
   public static function toInstallTask(array $install_state): array {
+    $run = $install_state['parameters']['template'] ?? INSTALL_TASK_RUN_IF_REACHED;
+    // Core's `dr install varbase` submits no value for this required form:
+    // skip it, and varbase_apply_recipes() falls back to Varbase Starter.
+    if (empty($install_state['interactive']) && empty($install_state['forms']['installer_site_template_form'])) {
+      $run = INSTALL_TASK_SKIP;
+    }
     return [
       'display_name' => t('Choose site template'),
       'type' => 'form',
-      'run' => $install_state['parameters']['template'] ?? INSTALL_TASK_RUN_IF_REACHED,
+      'run' => $run,
       'function' => self::class,
     ];
   }
