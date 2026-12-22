@@ -24,8 +24,8 @@ stages:
   - validate
 
 variables:
-  # Drupal 11.4.0 released 2026-07-01; pinned templates ref $CORE_STABLE is still 11.3.
-  DRUPAL_CORE: "11.4.0"
+  # The 10.2.x line targets Drupal 12 only.
+  DRUPAL_CORE: "12.0.1"
   IGNORE_PROJECT_DRUPAL_CORE_VERSION: "1"
   COMPOSER_ALLOW_SUPERUSER: "1"
   COMPOSER_MEMORY_LIMIT: "-1"
@@ -62,8 +62,9 @@ phpcs:
   allow_failure: false
 
 # = validate = PHPStan static analysis (phpstan-drupal, config phpstan.neon).
-# Builds a real Drupal root (drupal/recommended-project) + recipe_installer_kit
-# so phpstan-drupal can resolve the profile's install-hook symbols.
+# Builds a real Drupal root (drupal/recommended-project) with the two Vardot
+# libraries the profile uses, so phpstan-drupal can resolve its symbols. The
+# 10.2.x profile does not use recipe_installer_kit.
 phpstan:
   stage: validate
   image: php:8.5-cli
@@ -75,7 +76,7 @@ phpstan:
     - cd /drupal
     - composer config --no-plugins allow-plugins true
     - composer config minimum-stability dev
-    - composer require --no-interaction --no-progress --ignore-platform-reqs mglaman/phpstan-drupal phpstan/extension-installer drupal/recipe_installer_kit vardot/entity-definition-update-manager vardot/module-installer-factory
+    - composer require --no-interaction --no-progress --ignore-platform-reqs mglaman/phpstan-drupal phpstan/extension-installer vardot/entity-definition-update-manager vardot/module-installer-factory
     - composer install --no-interaction --no-progress --ignore-platform-reqs
     - mkdir -p web/profiles/custom && cp -r "$CI_PROJECT_DIR" web/profiles/custom/varbase
   script:

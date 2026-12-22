@@ -22,23 +22,15 @@ in every project.
 * Comes with a lot of needed functionalities/modules for every-day Drupal site.
 * [Tested, tested, and tested.](https://app.circleci.com/pipelines/github/Vardot/varbase)
 
-Starting a new project? Consider **Varbase** for **Drupal 11**.
-Installing **Varbase `10.1.x`** comes with several extra automated installation
-steps, to take full advantage of Varbase, other than the **Drupal 11** installation
-instructions.
+Starting a new project? Consider **Varbase** for **Drupal 12**.
 
+> **10.2.x is the Drupal 12 line** (`10.2.x-dev`, no release yet). It supports Drupal 12 only. Drupal 11 sites update to Varbase 10.1.x first, upgrade to Drupal 12, then move to 10.2.x.
 
 # Install with Composer
 
-
-To install the most recent stable release of **Varbase `10.1.x`** run this command:
+To install the dev version of **Varbase `10.2.x`** run this command:
 ```
-composer create-project Vardot/varbase-project:~10.1.0 PROJECT_DIR_NAME --no-dev --no-interaction
-```
-
-To install the dev version of **Varbase `10.1.x`** run this command:
-```
-composer create-project vardot/varbase-project:10.1.x-dev PROJECT_DIR_NAME --stability dev --no-interaction
+composer create-project drupal/varbase_project:10.2.x-dev PROJECT_DIR_NAME --stability dev --no-interaction
 ```
 
 ## [Create a new Vartheme sub theme for a project](https://github.com/Vardot/varbase/tree/10.1.x/scripts/README.md)
