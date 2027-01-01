@@ -143,6 +143,10 @@ validate:yaml-lint:
               list(yaml.safe_load_all(open(f, encoding='utf-8')))
           except Exception as e:
               print('YAML ERROR:', f, '->', e); bad += 1
+      # An empty info file is valid YAML, but it breaks the site after the install.
+      info = yaml.safe_load(open('varbase.info.yml', encoding='utf-8')) or {}
+      if info.get('type') != 'profile':
+          print('varbase.info.yml: no "type: profile"'); bad += 1
       print('Checked YAML files; errors:', bad)
       sys.exit(1 if bad else 0)
       PY
